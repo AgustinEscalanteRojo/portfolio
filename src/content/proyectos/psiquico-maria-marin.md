@@ -9,17 +9,16 @@ gallery:
     caption: La primera versión que hice en 2023 con React y Styled Components.
 client: María Marín · Psicóloga sanitaria
 role: Diseño, desarrollo y puesta en producción
-status: Nueva versión
-# Cuando esté publicada, quita el # de la siguiente línea:
-# url: https://www.mariamarinpsicologa.es
+status: Web publicada
+url: https://www.mariamarinpsicologa.es/
 featured: true
 ---
 
 ## El reto
 
-María ya tenía una web que le hice en 2023 con React, pero se había quedado anticuada: poco atractiva en móvil, sin
-SEO y con un formulario de contacto que no terminaba de funcionar. Quería algo **más cálido y profesional**, que
-transmitiera confianza a sus pacientes y le ayudara a conseguir citas.
+María ya tenía una web que le hice en 2023 con React, pero se había quedado anticuada: poco atractiva en móvil y
+sin SEO. Quería algo **más cálido y profesional**, que transmitiera confianza a sus pacientes y le ayudara a
+conseguir citas.
 
 ## Lo que hice
 
