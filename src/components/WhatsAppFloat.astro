@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../config';
+---
+<a class="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+  <Icon name="whatsapp" />
+</a>
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--wa);
+    color: #fff;
+    box-shadow: 0 14px 30px -12px rgb(31 168 85 / 0.75);
+    transition: translate 0.2s ease;
+  }
+  .wa-float:hover { translate: 0 -3px; }
+  .wa-float :global(svg) { width: 26px; height: 26px; }
+</style>

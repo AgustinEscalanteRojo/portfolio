@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página no encontrada">
+  <section class="section">
+    <div class="container nf">
+      <span class="eyebrow">Error 404</span>
+      <h1>Esta página no existe</h1>
+      <p class="txt">Puede que el enlace esté mal o que la página se haya movido.</p>
+      <a class="btn btn--primary" href="/">Volver al inicio</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; gap: 20px; justify-items: center; text-align: center; min-height: 55vh; align-content: center; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+  .txt { color: var(--ink-soft); }
+</style>

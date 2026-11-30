@@ -1,0 +1,275 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import foto from '../assets/foto.jpg';
+import { SITE, waLink } from '../config';
+import { experiencia, formacion, stack } from '../data/cv';
+
+// Destacados primero y luego por fecha (más reciente arriba)
+const proyectos = (await getCollection('proyectos', (p) => !p.data.draft)).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+<Base>
+  <!-- PORTADA -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Desarrollador web · Sevilla</span>
+        <h1>Desarrollo webs profesionales, rápidas y fáciles de mantener.</h1>
+        <p class="lead">
+          Trabajo con Astro, React y TypeScript, y a diario con WordPress y PrestaShop. Aporto quince años de
+          experiencia tratando con clientes: entiendo lo que necesita un negocio y lo traduzco en una web que funciona.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#proyectos">Ver proyectos <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={SITE.cv} download><Icon name="download" />Descargar CV</a>
+        </div>
+        {SITE.available && (
+          <p class="status"><span class="live" aria-hidden="true"></span>Disponible para nuevas oportunidades</p>
+        )}
+      </div>
+
+      <figure class="hero-photo">
+        <Image src={foto} alt="Agustín Escalante Rojo" widths={[360, 560, 800]} sizes="(max-width: 900px) 70vw, 400px" loading="eager" />
+        <figcaption>
+          <strong>{SITE.fullName}</strong>
+          <span>Desarrollador web en Multiplicalia</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <dl class="figures card-box">
+        <div><dt>15+</dt><dd>años de experiencia con clientes</dd></div>
+        <div><dt>{proyectos.length}</dt><dd>proyectos publicados</dd></div>
+        <div><dt>320 h</dt><dd>de formación full stack</dd></div>
+        <div><dt>CFGS</dt><dd>Desarrollo de Aplicaciones Web</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="section section--alt" id="proyectos">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Proyectos</span>
+        <h2>Trabajo reciente</h2>
+        <p>Webs para clientes reales y proyectos propios. En cada ficha explico el reto, la solución y las tecnologías empleadas.</p>
+      </header>
+      <div class="projects">
+        {proyectos.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <p class="more-gh">
+        <a href={SITE.github} target="_blank" rel="noopener">Ver todo el código en GitHub <Icon name="external" /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- TRAYECTORIA -->
+  <section class="section" id="trayectoria">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Trayectoria</span>
+        <h2>Experiencia y formación</h2>
+      </header>
+      <div class="cv-grid">
+        <div class="reveal">
+          <h3 class="col-title"><Icon name="briefcase" />Experiencia profesional</h3>
+          <ol class="timeline">
+            {experiencia.map((x) => (
+              <li>
+                <p class="period">{x.period} · {x.location}</p>
+                <h4>{x.role}</h4>
+                <p class="place">{x.place}</p>
+                <ul>{x.points.map((pt) => <li>{pt}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="reveal">
+          <h3 class="col-title"><Icon name="cap" />Formación</h3>
+          <ol class="timeline">
+            {formacion.map((f) => (
+              <li>
+                <p class="period">{f.period}</p>
+                <h4>{f.title}</h4>
+                <p class="place">{f.place}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGÍAS -->
+  <section class="section section--alt" id="stack">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow">Tecnologías</span>
+        <h2>Herramientas con las que trabajo</h2>
+      </header>
+      <div class="stack">
+        {stack.map((g) => (
+          <div class="card-box stack-card reveal">
+            <span class="ic"><Icon name={g.icon} /></span>
+            <h3>{g.title}</h3>
+            <ul>{g.items.map((it) => <li class="tag">{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="section" id="sobre-mi">
+    <div class="container about">
+      <div class="about-text reveal">
+        <span class="eyebrow">Sobre mí</span>
+        <h2>Experiencia en gestión, aplicada al desarrollo web</h2>
+        <p>
+          Durante más de una década he trabajado como administrador de fincas colegiado. Esa etapa me ha dado
+          algo que no se aprende en un curso: escuchar al cliente, cumplir plazos y resolver problemas con criterio.
+        </p>
+        <p>
+          En 2023 me formé como desarrollador Full Stack en The Bridge y actualmente curso el Grado Superior de
+          Desarrollo de Aplicaciones Web. Hoy trabajo como desarrollador en Multiplicalia y desarrollo proyectos
+          para clientes propios.
+        </p>
+      </div>
+      <ul class="values reveal">
+        <li>
+          <span class="ic"><Icon name="mail" /></span>
+          <div><strong>Comunicación clara</strong><p>Explico las decisiones técnicas en un lenguaje que el cliente entiende.</p></div>
+        </li>
+        <li>
+          <span class="ic"><Icon name="briefcase" /></span>
+          <div><strong>Autonomía y responsabilidad</strong><p>Acostumbrado a llevar proyectos de principio a fin y cumplir plazos.</p></div>
+        </li>
+        <li>
+          <span class="ic"><Icon name="cap" /></span>
+          <div><strong>Formación continua</strong><p>Me mantengo al día de las buenas prácticas y tecnologías actuales.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section section--alt" id="contacto">
+    <div class="container">
+      <div class="card-box contact reveal">
+        <div class="contact-info">
+          <span class="eyebrow">Contacto</span>
+          <h2>Hablemos de tu proyecto</h2>
+          <p>Para ofertas de empleo o encargos, escríbeme por el formulario o por WhatsApp. Respondo en menos de 24 horas.</p>
+          <a class="btn btn--wa" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" />Escribir por WhatsApp</a>
+          <ul class="contact-list">
+            {SITE.email && <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+            <li><Icon name="phone" /><a href={`tel:+${SITE.whatsapp}`}>{SITE.phone}</a></li>
+            <li><Icon name="linkedin" /><a href={SITE.linkedin} target="_blank" rel="noopener">linkedin.com/in/agustinescalanterojo</a></li>
+            <li><Icon name="github" /><a href={SITE.github} target="_blank" rel="noopener">github.com/{SITE.githubUser}</a></li>
+            <li><Icon name="pin" /><span>{SITE.location}</span></li>
+          </ul>
+        </div>
+        <div class="contact-form">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ic { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+  .ic :global(svg) { width: 20px; height: 20px; }
+
+  /* PORTADA */
+  .hero { padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(56px, 7vw, 88px); }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+  h1 { margin-top: 16px; font-size: clamp(2.3rem, 4.8vw, 3.5rem); letter-spacing: -0.03em; line-height: 1.1; }
+  .lead { margin-top: 20px; font-size: clamp(1.05rem, 1.4vw, 1.15rem); color: var(--ink-soft); max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .status { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 0.92rem; color: var(--ink-soft); }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent); }
+
+  .hero-photo { margin: 0; justify-self: center; width: min(100%, 400px); }
+  .hero-photo :global(img) {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%;
+    border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  }
+  .hero-photo figcaption { display: grid; margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--accent); line-height: 1.4; }
+  .hero-photo figcaption span { color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { order: -1; width: min(72%, 320px); justify-self: start; }
+  }
+
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(48px, 6vw, 72px) 0 0; }
+  .figures > div { padding: 24px 26px; }
+  .figures > div + div { border-left: 1px solid var(--line); }
+  .figures dt { font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; color: var(--navy); }
+  .figures dd { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+  @media (max-width: 760px) {
+    .figures { grid-template-columns: 1fr 1fr; }
+    .figures > div:nth-child(3) { border-left: 0; }
+    .figures > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+
+  /* PROYECTOS */
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 24px; }
+  .more-gh { margin-top: 36px; }
+  .more-gh a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .more-gh a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .more-gh :global(svg) { width: 16px; height: 16px; }
+
+  /* TRAYECTORIA */
+  .cv-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(40px, 6vw, 80px); }
+  @media (max-width: 900px) { .cv-grid { grid-template-columns: 1fr; } }
+  .col-title { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin-bottom: 24px; color: var(--ink); }
+  .col-title :global(svg) { width: 20px; height: 20px; color: var(--accent); }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; gap: 28px; border-left: 2px solid var(--line); }
+  .timeline > li { position: relative; }
+  .timeline > li::before {
+    content: ''; position: absolute; left: -31px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .period { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .timeline h4 { font-size: 1.08rem; margin-top: 4px; letter-spacing: -0.01em; }
+  .place { color: var(--accent); font-weight: 550; font-size: 0.95rem; }
+  .timeline ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 0.96rem; display: grid; gap: 4px; }
+
+  /* TECNOLOGÍAS */
+  .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+  .stack-card { padding: 26px; }
+  .stack-card h3 { font-size: 1.12rem; margin: 16px 0 14px; }
+  .stack-card ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+
+  /* SOBRE MÍ */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+  @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
+  .about-text { display: grid; gap: 16px; color: var(--ink-soft); font-size: 1.05rem; }
+  .about-text h2 { color: var(--ink); font-size: clamp(1.9rem, 3.6vw, 2.5rem); }
+  .values { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .values li { display: flex; gap: 16px; align-items: flex-start; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .values strong { display: block; margin-bottom: 2px; }
+  .values p { color: var(--ink-soft); font-size: 0.94rem; line-height: 1.55; }
+
+  /* CONTACTO */
+  .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 5vw, 64px); padding: clamp(24px, 5vw, 56px); }
+  @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+  .contact-info { display: grid; gap: 16px; justify-items: start; align-content: start; }
+  .contact-info h2 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); }
+  .contact-info > p { color: var(--ink-soft); }
+  .contact-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; font-size: 0.95rem; }
+  .contact-list li { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--ink-soft); }
+  .contact-list :global(svg) { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  .contact-list a { text-decoration: none; overflow-wrap: anywhere; }
+  .contact-list a:hover { color: var(--accent); }
+</style>

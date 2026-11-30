@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props { project: CollectionEntry<'proyectos'>; }
+const { project } = Astro.props;
+const { title, summary, tags, cover, status, date, client } = project.data;
+const href = `/proyectos/${project.id}`;
+const initials = title.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+---
+<article class="card card-box reveal">
+  <a href={href} class="media" tabindex="-1" aria-hidden="true">
+    {cover ? (
+      <Image src={cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 540px" style={`view-transition-name: cover-${project.id}`} />
+    ) : (
+      <div class="placeholder"><span>{initials}</span></div>
+    )}
+  </a>
+  <div class="body">
+    <p class="meta">
+      <span>{date.getFullYear()}</span>
+      {client ? <span>Cliente real</span> : <span>Proyecto propio</span>}
+      {status && <span class="status">{status}</span>}
+    </p>
+    <h3><a href={href}>{title}</a></h3>
+    <p class="summary">{summary}</p>
+    <ul class="tags">{tags.map((t) => <li class="tag">{t}</li>)}</ul>
+    <span class="more">Ver proyecto <Icon name="arrow" /></span>
+  </div>
+</article>
+
+<style>
+  .card { position: relative; display: flex; flex-direction: column; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+  .card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-lg); }
+
+  .media { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg-alt); text-decoration: none; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale 0.5s ease; }
+  .card:hover .media :global(img) { scale: 1.03; }
+  .placeholder { height: 100%; display: grid; place-items: center; }
+  .placeholder span {
+    display: grid; place-items: center; width: 84px; height: 84px; border-radius: 16px;
+    background: var(--navy); color: var(--navy-ink); font-size: 1.6rem; font-weight: 700;
+  }
+
+  .body { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.83rem; color: var(--muted); }
+  .meta span + span:not(.status)::before { content: '·'; margin-right: 14px; }
+  .status { margin-left: auto; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; }
+  h3 { font-size: 1.3rem; }
+  h3 a { text-decoration: none; }
+  /* Toda la tarjeta es clicable */
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  .summary { color: var(--ink-soft); font-size: 0.97rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 0; }
+  .more { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.93rem; color: var(--accent); }
+  .more :global(svg) { width: 16px; height: 16px; transition: translate 0.2s; }
+  .card:hover .more :global(svg) { translate: 3px 0; }
+</style>

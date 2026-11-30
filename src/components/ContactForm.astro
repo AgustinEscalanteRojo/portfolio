@@ -1,0 +1,160 @@
+---
+// Formulario de contacto con Web3Forms (gratis, sin backend).
+// Si no hay clave configurada en src/config.ts, el mensaje se envía por WhatsApp.
+// La validación es la nativa del navegador; los errores se muestran solo tras interactuar (:user-invalid).
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+---
+<form class="form" data-form data-key={SITE.web3formsKey} data-wa={SITE.whatsapp}>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="row">
+    <div class="field">
+      <label for="cf-nombre">Nombre *</label>
+      <input id="cf-nombre" type="text" name="nombre" autocomplete="name" required data-error="cf-nombre-error" />
+      <p id="cf-nombre-error" class="error-msg"><span role="img" aria-label="Error">!</span> Escribe tu nombre.</p>
+    </div>
+    <div class="field">
+      <label for="cf-empresa">Empresa</label>
+      <input id="cf-empresa" type="text" name="empresa" autocomplete="organization" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="cf-email">Email *</label>
+    <input id="cf-email" type="email" name="email" autocomplete="email" required data-error="cf-email-error" />
+    <p id="cf-email-error" class="error-msg"><span role="img" aria-label="Error">!</span> Escribe un email con el formato tu@ejemplo.com.</p>
+  </div>
+
+  <div class="field">
+    <label for="cf-mensaje">Mensaje *</label>
+    <textarea
+      id="cf-mensaje"
+      name="mensaje"
+      rows="5"
+      required
+      placeholder="Cuéntame sobre la oferta, el proyecto o lo que necesites."
+      data-error="cf-mensaje-error"
+    ></textarea>
+    <p id="cf-mensaje-error" class="error-msg"><span role="img" aria-label="Error">!</span> Escribe tu mensaje.</p>
+  </div>
+
+  <button type="submit" class="btn btn--primary submit">
+    <span class="lbl">Enviar mensaje</span>
+    <Icon name="arrow" />
+  </button>
+
+  <p class="status" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not(.hp), textarea');
+
+  // Sincroniza aria-invalid y aria-describedby con el estado visual :user-invalid,
+  // para que los lectores de pantalla anuncien el error solo cuando se ve.
+  const userInvalid = CSS.supports('selector(:user-invalid)');
+  const sync = (el: Element) => {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) || !el.dataset.error) return;
+    const invalid = userInvalid ? el.matches(':user-invalid') : !el.validity.valid;
+    el.setAttribute('aria-invalid', String(invalid));
+    if (invalid) el.setAttribute('aria-describedby', el.dataset.error);
+    else el.removeAttribute('aria-describedby');
+  };
+  fields.forEach((el) => el.setAttribute('aria-invalid', 'false'));
+  form.addEventListener('blur', (e) => sync(e.target as Element), true);
+  form.addEventListener('input', (e) => sync(e.target as Element));
+  form.addEventListener('invalid', (e) => sync(e.target as Element), true);
+
+  // El evento submit solo llega cuando el navegador ha validado todos los campos
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = 'status';
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (data.botcheck) return;
+    delete data.botcheck;
+    const key = form.dataset.key;
+
+    // Sin clave de Web3Forms: abrimos WhatsApp con el mensaje ya escrito
+    if (!key) {
+      const text = `Hola Agustín, soy ${data.nombre}${data.empresa ? ` (${data.empresa})` : ''}.\n\n${data.mensaje}\n\nMi email: ${data.email}`;
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      status.textContent = 'Se ha abierto WhatsApp con tu mensaje. ¡Gracias!';
+      status.classList.add('is-ok');
+      return;
+    }
+
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const lbl = btn.querySelector('.lbl')!;
+    btn.disabled = true;
+    lbl.textContent = 'Enviando…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          access_key: key,
+          subject: `Portfolio · Mensaje de ${data.nombre}`,
+          from_name: `${data.nombre} · Portfolio`,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message);
+      form.reset();
+      fields.forEach((el) => sync(el));
+      status.textContent = '¡Gracias! He recibido tu mensaje y te responderé pronto.';
+      status.classList.add('is-ok');
+    } catch {
+      status.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escríbeme por WhatsApp.';
+      status.classList.add('is-error');
+    } finally {
+      btn.disabled = false;
+      lbl.textContent = 'Enviar mensaje';
+    }
+  });
+</script>
+
+<style>
+  .form { display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 6px; align-content: start; }
+  label { font-weight: 600; font-size: 0.88rem; }
+  input:not([type='checkbox']), textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    padding: 13px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  /* El área de texto crece según escribes (ancho fijo, alto entre 5 y 14 líneas) */
+  textarea {
+    field-sizing: content;
+    min-block-size: 5lh;
+    max-block-size: 14lh;
+    resize: vertical;
+  }
+  input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+  /* Errores solo después de interactuar o intentar enviar */
+  .error-msg { display: none; font-size: 0.86rem; font-weight: 600; color: var(--error); }
+  .error-msg [role='img'] {
+    display: inline-grid; place-items: center;
+    width: 1.25em; height: 1.25em; margin-right: 4px; border-radius: 50%;
+    background: var(--error); color: var(--bg); font-size: 0.8em; font-weight: 800;
+  }
+  :is(input, textarea):user-invalid { border-color: var(--error); }
+  :is(input, textarea):user-invalid + .error-msg { display: block; }
+
+  .hp { position: absolute; left: -9999px; }
+  .submit { justify-self: start; }
+  .status { font-size: 0.92rem; min-height: 1.4em; }
+  .status:global(.is-ok) { color: var(--ok); }
+  .status:global(.is-error) { color: var(--error); }
+</style>
