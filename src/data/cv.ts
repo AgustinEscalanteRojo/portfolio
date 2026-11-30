@@ -2,9 +2,9 @@
 
 export const experiencia = [
   {
-    role: 'Desarrollador web',
+    role: 'Desarrollador web en prácticas',
     place: 'Multiplicalia',
-    period: 'Jun 2026 — Actualidad',
+    period: 'Jun 2026 — Oct 2026',
     location: 'Sevilla',
     points: [
       'Mantenimiento y desarrollo de sitios WordPress para clientes reales.',
@@ -39,7 +39,7 @@ export const formacion = [
   {
     title: 'CFGS Desarrollo de Aplicaciones Web',
     place: 'CEAC FP',
-    period: '2024 — Actualidad',
+    period: 'Sep 2024 — Oct 2026',
   },
   {
     title: 'Bootcamp Desarrollo Web Full Stack (320 h)',

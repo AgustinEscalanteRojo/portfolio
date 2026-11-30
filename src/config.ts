@@ -8,7 +8,7 @@ export const SITE = {
     'Portfolio de Agustín Escalante, desarrollador web en Sevilla. Proyectos con Astro, React, TypeScript, WordPress y PrestaShop.',
 
   // Escribe aquí tu email de contacto (aparece en la sección Contacto y en el pie)
-  email: '',
+  email: 'agustinescalanterojo@gmail.com',
   phone: '+34 658 92 06 36',
   // Número para WhatsApp: solo dígitos, con prefijo de país
   whatsapp: '34658920636',
