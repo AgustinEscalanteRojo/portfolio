@@ -6,6 +6,8 @@ tags: [React, TypeScript, API REST, Vercel]
 url: https://ny-times-react.vercel.app
 repo: https://github.com/AgustinEscalanteRojo/NYTimes-React
 role: Proyecto personal
+# Oculto en la web por ahora. Para volver a mostrarlo, cambia a false o borra esta línea.
+draft: true
 ---
 
 ## El proyecto
