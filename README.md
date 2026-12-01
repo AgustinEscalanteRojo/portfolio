@@ -2,6 +2,8 @@
 
 Web estática hecha con [Astro](https://astro.build). Una sola página (proyectos, experiencia, tecnologías, sobre mí y contacto) y una página de detalle para cada proyecto.
 
+**Web publicada:** [agustinescalante.vercel.app](https://agustinescalante.vercel.app) · Se despliega sola en Vercel con cada cambio en la rama `main`.
+
 ## Trabajar en local
 
 ```bash
