@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 
 interface Props { project: CollectionEntry<'proyectos'>; }
 const { project } = Astro.props;
-const { title, summary, tags, cover, status, date, client } = project.data;
+const { title, summary, tags, cover, status, date, period, kind, client } = project.data;
 const href = `/proyectos/${project.id}`;
 const initials = title.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 ---
@@ -19,8 +19,8 @@ const initials = title.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUppe
   </a>
   <div class="body">
     <p class="meta">
-      <span>{date.getFullYear()}</span>
-      {client ? <span>Cliente real</span> : <span>Proyecto propio</span>}
+      <span>{period ?? date.getFullYear()}</span>
+      <span>{kind ?? (client ? "Cliente real" : "Proyecto propio")}</span>
       {status && <span class="status">{status}</span>}
     </p>
     <h3><a href={href}>{title}</a></h3>

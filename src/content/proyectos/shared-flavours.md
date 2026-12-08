@@ -2,6 +2,7 @@
 title: Shared Flavours
 summary: Red social de recetas full stack. Proyecto final en equipo del bootcamp de The Bridge, ahora desplegado y con demo pública.
 date: 2023-09-15
+kind: Proyecto de bootcamp
 tags: [React, TypeScript, Node.js, Express, MongoDB, JWT]
 cover: ../../assets/projects/shared-flavours-receta.jpg
 gallery:

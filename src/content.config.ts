@@ -9,6 +9,10 @@ const proyectos = defineCollection({
       title: z.string(),
       summary: z.string(),
       date: z.coerce.date(),
+      // Opcional: texto que sustituye al año, p. ej. "2023 — 2026" si el proyecto se ha renovado
+      period: z.string().optional(),
+      // Opcional: etiqueta de la tarjeta. Si falta, se muestra "Cliente real" o "Proyecto propio"
+      kind: z.string().optional(),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       gallery: z

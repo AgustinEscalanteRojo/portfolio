@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, tags, cover, gallery, url, repo, role, client, date, status } = project.data;
+const { title, summary, tags, cover, gallery, url, repo, role, client, date, period, status } = project.data;
 const { Content } = await render(project);
 ---
 <Base title={title} description={summary} image={cover?.src}>
@@ -18,7 +18,7 @@ const { Content } = await render(project);
     <div class="container narrow">
       <a class="back" href="/#proyectos"><Icon name="arrow-left" />Todos los proyectos</a>
       <header class="head">
-        <p class="meta">{date.getFullYear()}{status && <span class="status">{status}</span>}</p>
+        <p class="meta">{period ?? date.getFullYear()}{status && <span class="status">{status}</span>}</p>
         <h1>{title}</h1>
         <p class="summary">{summary}</p>
         <ul class="tags">{tags.map((t) => <li class="tag">{t}</li>)}</ul>
@@ -44,7 +44,7 @@ const { Content } = await render(project);
         <dl class="facts">
           {client && <div><dt>Cliente</dt><dd>{client}</dd></div>}
           {role && <div><dt>Mi papel</dt><dd>{role}</dd></div>}
-          <div><dt>Año</dt><dd>{date.getFullYear()}</dd></div>
+          <div><dt>{period ? "Periodo" : "Año"}</dt><dd>{period ?? date.getFullYear()}</dd></div>
         </dl>
       )}
       <div class="prose"><Content /></div>

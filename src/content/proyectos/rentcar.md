@@ -1,7 +1,9 @@
 ---
 title: RentCar
-summary: Plataforma full stack para alquilar coches, motos y furgonetas entre particulares por días. React 19 y TypeScript en el frontend, API propia con Node.js, Express y MongoDB.
+summary: Plataforma full stack para alquilar coches, motos y furgonetas entre particulares por días. Nació como proyecto del bootcamp en 2023 y en 2026 la he mejorado y desplegado.
 date: 2026-12-01
+period: 2023 — 2026
+kind: Proyecto de bootcamp
 tags: [React, TypeScript, Vite, Node.js, Express, MongoDB, JWT]
 cover: ../../assets/projects/rentcar-catalogo-oscuro.jpg
 gallery:
@@ -19,7 +21,13 @@ status: Demo en vivo
 
 RentCar es una plataforma para alquilar vehículos de particulares por días. Los **propietarios** publican sus coches,
 motos o furgonetas y marcan qué días están libres; los **clientes** eligen un día, envían la reserva y el propietario
-la aprueba o la rechaza. Lo he desarrollado de principio a fin: diseño, frontend, API y base de datos.
+la aprueba o la rechaza.
+
+## De 2023 a 2026
+
+RentCar nació en **2023** como proyecto del **Bootcamp Full Stack de The Bridge**, donde construí la primera versión
+para practicar el stack MERN. En **2026** he vuelto a él para mejorarlo con lo que he aprendido desde entonces y
+publicarlo online con una demo que cualquiera puede probar.
 
 ## Pruébalo
 
